@@ -20,10 +20,9 @@ SUPPORTED_MODELS = {
         "alias": ["claude"],
         "client": ClaudeClient,
         "models": [
-            "claude-sonnet-4-5",
+            "claude-sonnet-5-5",
             "claude-haiku-4-5",
-            "claude-opus-4-5",
-            "claude-opus-4-1",
+            "claude-opus-5-5",
         ],
     },
 }
