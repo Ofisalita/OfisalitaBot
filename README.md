@@ -85,9 +85,9 @@ Comandos que toman un texto, y lo modifican o procesan de alguna forma.
 - `/repetir [text | reply]` - Responde con el mismo texto del argumento.
 - `/distancia (reply)` - Responde con la cantidad de mensajes que se han enviado entre la invocación y el mensaje al que se le está haciendo reply.
 
-### OpenAI/GPT
+### AI
 
-- `/gpt [text | reply]` - Genera una respuesta al texto del argumento. Usa el modelo Anthropic Claude Sonnet.
+- `/['ai' | 'gpt'] [text | reply]` - Genera una respuesta al texto del argumento. Usa el modelo Anthropic Claude Sonnet.
 - `/gb [text | reply]` - Rellena los guiones bajos del texto del argumento, usando el modelo Anthropic Claude Sonnet. A veces cambia un poco el texto original.
 - `/desigliar [text | reply]` - Inventa una desiglación para una sigla usando el modelo Anthropic Claude Sonnet.
 

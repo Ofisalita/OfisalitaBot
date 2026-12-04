@@ -12,7 +12,7 @@ from commands.list import lista, agregar, quitar, editar, deslistar
 from commands.response import start, tup, gracias, weekly_poll, reply_hello
 from commands.summary import resumir, noticia, confirm_resumir
 from commands.text import slashear, uwuspeech, repetir, distancia
-from commands.gpt import reply_gpt, reply_fill, desigliar
+from commands.ai import reply_ai, reply_fill, desigliar
 from commands.stats import stats, stats_detail
 from commands.config_flags import set_config, init_configs
 from commands.weather import reply_clima
@@ -97,7 +97,7 @@ def main():
     add_command("hello", reply_hello)
 
     # AI
-    add_command("gpt", reply_gpt)
+    add_command(["ai", "gpt"], reply_ai)
     add_command("gb", reply_fill)
     add_command("desigliar", desigliar)
 
