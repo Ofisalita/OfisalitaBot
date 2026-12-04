@@ -6,10 +6,13 @@ PRICING_PER_M_TOKENS = {
     "gpt-3.5-turbo-0125": {"input": 0.5, "output": 1.5},
     "gpt-3.5-turbo-instruct": {"input": 1.5, "output": 2},
     # https://platform.claude.com/docs/en/about-claude/models/overview
-    "claude-sonnet-4-5": {"input": 3, "output": 15},
+    "claude-sonnet-5-5": {"input": 2, "output": 10},
     "claude-haiku-4-5": {"input": 1, "output": 5},
-    "claude-opus-4-5": {"input": 5, "output": 25},
-    "claude-opus-4-1": {"input": 15, "output": 75},
+    "claude-opus-5-5": {"input": 4, "output": 20},
+    # Server-side refusal fallback targets (response.model can be one of these)
+    "claude-sonnet-5": {"input": 2, "output": 10},
+    "claude-opus-5": {"input": 5, "output": 25},
+    "claude-opus-4-8": {"input": 5, "output": 25},
 }
 
 
