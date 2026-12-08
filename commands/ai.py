@@ -1,5 +1,3 @@
-import anthropic
-
 from typing import Dict
 
 from telegram import Update
@@ -71,7 +69,7 @@ def reply_fill(update: Update, context: CallbackContext, cmd: Command) -> None:
 
 
 @command(member_exclusive=True)
-def reply_gpt(update: Update, context: CallbackContext, cmd: Command) -> None:
+def reply_ai(update: Update, context: CallbackContext, cmd: Command) -> None:
     """
     Replys with an LLM generated message
     """

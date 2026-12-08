@@ -1,5 +1,5 @@
 GPT = "gpt-4o"
-CLAUDE = "claude-sonnet-4-5"
+CLAUDE = "claude-sonnet-5-5"
 
 # Models used in AI commands
 REPLY_MODEL = CLAUDE
