@@ -1,3 +1,5 @@
+from html import escape
+
 from telegram import Update
 from telegram.ext import CallbackContext
 
@@ -16,7 +18,7 @@ def contador(update: Update, context: CallbackContext, cmd: Command) -> None:
     """
     log_command(update)
     arg = cmd.get_arg_or_reply().replace("\n", " ")
-    message = f"{COUNTER_HASHTAG} {arg}:\n0"
+    message = f"{COUNTER_HASHTAG} {escape(arg)}:\n0"
 
     try_msg(context.bot,
             chat_id=update.message.chat_id,
@@ -43,7 +45,7 @@ def sumar(update: Update, context: CallbackContext, cmd: Command, sign: int = 1)
 
     lines[-1] = previous_number + addition
 
-    new_message = "\n".join([str(item) for item in lines])
+    new_message = escape("\n".join([str(item) for item in lines]))
 
     try_edit(
         context.bot,

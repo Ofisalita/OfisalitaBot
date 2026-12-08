@@ -1,3 +1,5 @@
+from html import escape
+
 from telegram import Update
 from telegram.ext import CallbackContext
 
@@ -23,7 +25,7 @@ def slashear(update: Update, context: CallbackContext, cmd: Command) -> None:
         context.bot,
         chat_id=update.message.chat_id,
         parse_mode="HTML",
-        text=response,
+        text=escape(response),
     )
 
 
@@ -50,7 +52,7 @@ def uwuspeech(update: Update, context: CallbackContext, cmd: Command) -> None:
         context.bot,
         chat_id=update.message.chat_id,
         parse_mode="HTML",
-        text=message,
+        text=escape(message),
     )
 
 
@@ -66,7 +68,7 @@ def repetir(update: Update, context: CallbackContext, cmd: Command) -> None:
         context.bot,
         chat_id=update.message.chat_id,
         parse_mode="HTML",
-        text=arg,
+        text=escape(arg),
     )
 
 
