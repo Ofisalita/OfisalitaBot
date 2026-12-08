@@ -4,6 +4,7 @@ from telegram.utils.helpers import escape_markdown
 
 import data
 import re
+from html import escape
 
 from commands.base import Command
 from commands.decorators import command
@@ -24,8 +25,10 @@ def desiglar(update: Update, context: CallbackContext, cmd: Command) -> None:
     message = data.Acronyms.get(arg.lower())
 
     if message is None:
-        message = reverse_acronym(arg.lower())
+        message = escape(reverse_acronym(arg.lower()))
         message += "\n<i>Para hacer una sigla real:</i> /siglar"
+    else:
+        message = escape(message)
 
     try_msg(context.bot,
             chat_id=update.message.chat_id,
@@ -70,7 +73,7 @@ def siglar(update: Update, context: CallbackContext, cmd: Command) -> None:
                    ]
         reply_markup = InlineKeyboardMarkup(keyboard)
         update.message.reply_text(
-                "<i>"+arg+"</i> reemplazaría a <i>"+old_acronym+"</i>, ¿deseas siglar igual?",
+                "<i>"+escape(arg)+"</i> reemplazaría a <i>"+escape(old_acronym)+"</i>, ¿deseas siglar igual?",
                 reply_markup=reply_markup,
                 parse_mode="HTML")
         return
@@ -106,7 +109,7 @@ def glosario(update: Update, context: CallbackContext, cmd: Command) -> None:
             try_msg(context.bot,
                     chat_id=update.message.chat_id,
                     parse_mode="HTML",
-                    text=f"No encontré siglas que empiecen con {arg} :^(")
+                    text=f"No encontré siglas que empiecen con {escape(arg)} :^(")
             return
     else:
         acronyms = data.Acronyms.list_all()
