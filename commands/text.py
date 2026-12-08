@@ -4,7 +4,7 @@ from telegram.ext import CallbackContext
 from commands.decorators import command
 from commands.base import Command
 from config.logger import log_command
-from utils import try_msg
+from utils import send_long_message, try_msg
 
 
 @command(member_exclusive=True)
@@ -46,7 +46,7 @@ def uwuspeech(update: Update, context: CallbackContext, cmd: Command) -> None:
         .replace("P", "PW")
     )
 
-    try_msg(
+    send_long_message(
         context.bot,
         chat_id=update.message.chat_id,
         parse_mode="HTML",
