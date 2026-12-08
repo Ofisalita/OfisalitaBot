@@ -1,3 +1,5 @@
+from html import escape
+
 from telegram import Update
 from telegram.ext import CallbackContext
 
@@ -16,7 +18,7 @@ def lista(update: Update, context: CallbackContext, cmd: Command) -> None:
     """
     log_command(update)
     arg = cmd.get_arg_or_reply()
-    message = f"{LIST_HASHTAG} {arg}:"
+    message = f"{LIST_HASHTAG} {escape(arg)}:"
 
     try_msg(context.bot,
             chat_id=update.message.chat_id,
@@ -38,7 +40,7 @@ def agregar(update: Update, context: CallbackContext, cmd: Command) -> None:
 
     addition = cmd.arg.replace("\n", " ")
 
-    new_message = content + f"\n{lines_count}- " + addition
+    new_message = escape(content) + f"\n{lines_count}- " + escape(addition)
 
     try_edit(
         context.bot,
@@ -78,7 +80,7 @@ def quitar(update: Update, context: CallbackContext, cmd: Command) -> None:
             else:
                 new_lines.append(line)
 
-    new_message = '\n'.join(new_lines)
+    new_message = escape('\n'.join(new_lines))
 
     try_edit(
         context.bot,
@@ -116,9 +118,9 @@ def editar(update: Update, context: CallbackContext, cmd: Command) -> None:
     else:
         return
 
-    new_message = '\n'.join(lines)
+    new_message = escape('\n'.join(lines))
 
-    if new_message == content:
+    if new_message == escape(content):
         return
 
     try_edit(
@@ -139,7 +141,7 @@ def deslistar(update: Update, context: CallbackContext) -> None:
         return
 
     content = update.message.reply_to_message.text
-    new_message = content[1:]
+    new_message = escape(content[1:])
 
     try_edit(
         context.bot,
