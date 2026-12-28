@@ -73,15 +73,23 @@ def reply_ai(update: Update, context: CallbackContext, cmd: Command) -> None:
     """
     Replys with an LLM generated message
     """
-    ai_model = cmd.opts.pop("m", None) or cmd.opts.pop("model", None) or REPLY_MODEL
-    client = ai_client(ai_model, update)
-
     message, reply = cmd.get_arg_and_reply()
     reply_message_id = update.message.message_id
 
-    if not message and reply:
+    if not message or not message.strip():
+        if not reply or not reply.strip():
+            try_msg(
+                context.bot,
+                chat_id=update.message.chat_id,
+                text="Escribe una pregunta o responde a un mensaje con texto.",
+                reply_to_message_id=reply_message_id,
+            )
+            return
         message = reply
         reply = ""
+
+    ai_model = cmd.opts.pop("m", None) or cmd.opts.pop("model", None) or REPLY_MODEL
+    client = ai_client(ai_model, update)
 
     system = (
         f"Eres un bot de Telegram dentro de un chat de un grupo de amistades. "
